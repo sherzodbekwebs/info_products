@@ -1,0 +1,6 @@
+{
+  "name": "UzAutoTrailer Product Catalog",
+  "description": "Professional Info Product catalog and leasing calculator app for UzAutoTrailer equipment",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
