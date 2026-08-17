@@ -72,12 +72,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div>
           {/* Status Pills */}
           <div className="flex items-center gap-2 mb-3">
-            <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full ${product.inStock !== false ? 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400'}`}>
+            {/* <span className={`px-2.5 py-0.5 text-[10px] font-bold rounded-full ${product.inStock !== false ? 'bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400'}`}>
               {product.inStock !== false ? t.inStock : t.order}
             </span>
             <span className="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold rounded-full">
               Evro 5
-            </span>
+            </span> */}
           </div>
 
           {/* Title */}
