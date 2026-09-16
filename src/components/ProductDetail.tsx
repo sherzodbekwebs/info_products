@@ -89,6 +89,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
             <img
               src={activeImage}
               alt={title}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-contain transition-all duration-300"
               onError={(e) => {
                 (e.target as HTMLImageElement).src =
@@ -110,7 +111,7 @@ export const ProductDetail: React.FC<ProductDetailProps> = ({
                       : 'border-slate-200 dark:border-slate-800 opacity-60 hover:opacity-100'
                   }`}
                 >
-                  <img src={img} alt="thumb" className="w-full h-full object-contain" />
+                  <img src={img} alt="thumb" referrerPolicy="no-referrer" className="w-full h-full object-contain" />
                 </button>
               ))}
             </div>

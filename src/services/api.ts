@@ -1,4 +1,5 @@
 import { Product, Language, GroupedSpecs, TechSpec, Category } from '../types';
+import fallbackProductsData from '../data/productsFallback.json';
 
 const API_BASE_URL = 'https://api.uzautotrailer.uz';
 
@@ -56,18 +57,39 @@ export function parsePriceNumber(price: string | number): number {
 }
 
 export async function fetchProducts(): Promise<Product[]> {
-  const response = await fetch(`${API_BASE_URL}/products`);
-  if (!response.ok) {
-    throw new Error(`API Error: ${response.status} ${response.statusText}`);
-  }
-  const data = await response.json();
-  
-  if (!Array.isArray(data)) {
-    throw new Error('Invalid API response format: expected array of products');
+  // 1. Try internal backend API proxy first (resolves CORS, iframe restrictions and provides server caching)
+  try {
+    const response = await fetch('/api/products');
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.filter((p: any) => p.isActive !== false);
+      }
+    }
+  } catch (proxyError) {
+    console.warn('Proxy /api/products fetch failed, trying direct API...', proxyError);
   }
 
-  // Filter out inactive products
-  return data.filter((p: any) => p.isActive !== false);
+  // 2. Try direct external API URL
+  try {
+    const response = await fetch(`${API_BASE_URL}/products`);
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data.filter((p: any) => p.isActive !== false);
+      }
+    }
+  } catch (directError) {
+    console.warn('Direct API fetch failed, falling back to preloaded snapshot...', directError);
+  }
+
+  // 3. Resilient fallback: use preloaded snapshot of UzAutoTrailer catalog
+  if (Array.isArray(fallbackProductsData) && fallbackProductsData.length > 0) {
+    console.info('Loaded products from preloaded catalog snapshot');
+    return (fallbackProductsData as any[]).filter((p: any) => p.isActive !== false);
+  }
+
+  throw new Error('Mahsulotlar ma\'lumotlarini yuklab bo\'lmadi');
 }
 
 /**
